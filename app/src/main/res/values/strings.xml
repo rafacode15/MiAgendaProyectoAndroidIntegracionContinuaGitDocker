@@ -1,0 +1,59 @@
+<resources>
+    <string name="app_name">Mi Agenda</string>
+    <string name="titulo_agenda">Mi agenda</string>
+    <string name="solo_favoritos">Solo favoritos</string>
+    <string name="btn_anadir">Añadir</string>
+    <string name="hint_buscar">Buscar por nombre</string>
+    <string name="btn_buscar">Buscar</string>
+    <string name="contador_contactos">Contactos: %d</string>
+    <string name="contador_categoria">%1$s: %2$d</string>
+
+    <string name="titulo_detalle">Detalle del contacto</string>
+    <string name="titulo_ajustes">Ajustes</string>
+
+    <string name="titulo_nuevo">Nuevo contacto</string>
+    <string name="titulo_editar">Editar contacto</string>
+    <string name="hint_nombre">Nombre</string>
+    <string name="hint_telefono">Teléfono (9 dígitos)</string>
+    <string name="hint_email">Email (opcional)</string>
+    <string name="hint_notas">Notas (opcional)</string>
+    <string name="chk_favorito">Favorito</string>
+    <string name="btn_guardar">Guardar</string>
+    <string name="btn_cancelar">Cancelar</string>
+    <string name="error_nombre_vacio">El nombre es obligatorio</string>
+    <string name="error_telefono">El teléfono debe tener 9 dígitos</string>
+    <string name="det_telefono">Teléfono: %s</string>
+    <string name="det_email">Email: %s</string>
+    <string name="det_categoria">Categoría: %s</string>
+    <string name="det_notas">Notas: %s</string>
+    <string name="det_favorito">Favorito: %s</string>
+    <string name="sin_dato">—</string>
+    <string name="si">Sí</string>
+    <string name="no">No</string>
+    <string name="btn_llamar">Llamar</string>
+    <string name="btn_email">Email</string>
+    <string name="btn_editar">Editar</string>
+    <string name="btn_eliminar">Eliminar</string>
+    <string name="btn_volver">Volver</string>
+    <string name="no_app">No hay ninguna aplicación para esta acción</string>
+
+    <string name="menu_ordenar_nombre">Ordenar por nombre</string>
+    <string name="menu_ordenar_categoria">Ordenar por categoría</string>
+    <string name="menu_ajustes">Ajustes</string>
+    <string name="menu_editar">Editar</string>
+    <string name="menu_llamar">Llamar</string>
+    <string name="menu_eliminar">Eliminar</string>
+    <string name="confirmar_titulo">Eliminar contacto</string>
+    <string name="confirmar_eliminar">¿Eliminar a %s?</string>
+    <string name="ajuste_orden">Ordenar lista por</string>
+    <string name="orden_nombre">Nombre</string>
+    <string name="orden_categoria">Categoría</string>
+    <string name="ajuste_confirmar">Confirmar antes de eliminar</string>
+
+    <string-array name="categorias">
+        <item>Familia</item>
+        <item>Amigos</item>
+        <item>Trabajo</item>
+        <item>Otros</item>
+    </string-array>
+</resources>
