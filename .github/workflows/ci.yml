@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.gradle-ci
+          key: gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'gradle/libs.versions.toml') }}
+
+      - name: Construir la imagen
+        run: docker build -t pmdm-build .
+
+      - name: Tests, lint y APK
+        run: |
+          mkdir -p "$HOME/.gradle-ci"
+          docker run --rm \
+            -v "$PWD":/app -w /app \
+            -v "$HOME/.gradle-ci":/root/.gradle \
+            pmdm-build \
+            sh ./gradlew --no-daemon \
+              --console=plain --continue \
+              testDebugUnitTest lintDebug \
+              assembleDebug
+
+      - name: Subir informes
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: informes
+          path: app/build/reports
+
+      - name: Subir APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: apk-debug
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
