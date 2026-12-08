@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
     branches: [main]
 
@@ -40,6 +41,10 @@ jobs:
               testDebugUnitTest lintDebug \
               assembleDebug
 
+      - name: Permisos de la cache y del build
+        if: always()
+        run: sudo chown -R "$(id -u):$(id -g)" "$GITHUB_WORKSPACE" "$HOME/.gradle-ci" || true
+
       - name: Subir informes
         if: always()
         uses: actions/upload-artifact@v7
@@ -53,3 +58,23 @@ jobs:
           name: apk-debug
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
+  release:
+    needs: build-test
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: apk-debug
+          path: apk
+
+      - name: Crear la release
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            apk/*.apk --generate-notes \
+            --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
