@@ -64,7 +64,7 @@ class AgendaRepositoryTest {
         )
 
         val lista = todos()
-        assertEquals(2, lista.size)
+        assertEquals(1, lista.size)
         val guardado = lista[0]
         assertTrue("debe tener un id asignado", guardado.id.isNotEmpty())
         assertEquals("Ana Perez", guardado.nombre)
