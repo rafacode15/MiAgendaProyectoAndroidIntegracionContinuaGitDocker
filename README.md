@@ -1,0 +1,1 @@
+[![CI](https://github.com/rafacode15/MiAgendaProyectoAndroidIntegracionContinuaGitDocker/actions/workflows/ci.yml/badge.svg)](https://github.com/rafacode15/MiAgendaProyectoAndroidIntegracionContinuaGitDocker/actions/workflows/ci.yml)
